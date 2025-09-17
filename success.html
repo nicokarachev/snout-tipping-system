@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink: #fce1ef; --light-pink: #fdecf5; --brown: #442f21; --radius: 16px; }
+    body { margin:0; font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background: var(--light-pink); color: var(--brown); display:flex; align-items:center; justify-content:center; min-height:100vh; }
+    .card { background:#fff; padding:28px; border-radius:16px; border:2px solid var(--pink); box-shadow:0 10px 30px rgba(68,47,33,0.12); width:100%; max-width:520px; }
+    h1 { margin:0 0 10px 0; }
+    .muted { color:#6d5a4d; }
+    .row { margin-top:12px; }
+    a.btn { display:inline-block; margin-top:16px; background:var(--brown); color:#fff; padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Thank you! 🎉</h1>
+    <p class="muted">Your tip was successful.</p>
+    <div class="row">
+      <div><strong>Payment Intent:</strong> <span id="pi">-</span></div>
+      <div><strong>Sitter ID:</strong> <span id="sid">-</span></div>
+    </div>
+    <a class="btn" href="payment.html">Send another tip</a>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('pi').textContent = params.get('payment_intent_id') || '-';
+    document.getElementById('sid').textContent = params.get('sitter_id') || '-';
+  </script>
+</body>
+</html>
+
+
